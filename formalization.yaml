@@ -1,0 +1,60 @@
+version: v0.4
+project:
+  name: "Erdős #64: nine-edge alternate geodesic exclusion in J29"
+  description: >-
+    A Lean proof excluding a shortest simple x-to-y path of nine edges after
+    deleting an existing xy edge in the exact 29-vertex three-port graph contract.
+  authors:
+    - name: "Nicolás Iglesias García"
+      orcid: "0009-0004-0815-436X"
+  responsible_maintainers:
+    - name: "Nicolás Iglesias García"
+      orcid: "0009-0004-0815-436X"
+  license: MIT
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C38, 05C75]
+sources:
+  - title: "A Three-Port Obstruction for the Erdős–Gyárfás Problem"
+    authors:
+      - name: "Nicolás Iglesias García"
+        orcid: "0009-0004-0815-436X"
+    id: "10.5281/zenodo.25546578"
+    type: article
+    location: "https://doi.org/10.5281/zenodo.25546578"
+    relationship: formalizes
+    note: "Only the analytic alternate-geodesic length-nine exclusion with xy present is formalized here."
+status:
+  scope: >-
+    For the exact J29 contract, if xy is present and a shortest simple x-to-y
+    path exists after removing xy, its edge count cannot be nine. No claim is
+    made when xy is absent, about other anchor lengths, about the transfer to
+    the order-69 subtype, or about all of Erdős Problem 64.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: agent
+      tool_setup: "AI assistance was used to write Lean code, port it and replay checks. Lean proof tactics include simp, omega and decide."
+  notes: "Models and costs are not reported. The checked proof uses no external enumeration or native_decide."
+fidelity:
+  divergences: >-
+    Equivalent concrete finite encoding on Fin 29 with decidable adjacency.
+    The ports remain parameters. ShortestLength explicitly assumes existence
+    of a simple path and compares it with every simple path between the ports.
+    No connectivity, biconnectivity or cubicity assumption is added.
+review:
+  status: self-assessed
+  notes: >-
+    Statement compared with the published J29 contract. Original Lean 4.12.0
+    replay and the Lean 4.37.1 port were checked separately. The port passed
+    bundled Comparator with the paranoid check. No Palomar or independent
+    human review is claimed.
+alignment:
+  namespace: Erdos64.M9
+  statements:
+    - source: "A Three-Port Obstruction for the Erdős–Gyárfás Problem, v0.7: alternate geodesic of length nine, xy present."
+      lean: Erdos64.M9.shortest_withoutXY_ne_nine
+      module: Solution
+      status: proved
